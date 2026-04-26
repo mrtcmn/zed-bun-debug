@@ -1,0 +1,15 @@
+id = "bun-debug"
+name = "Bun Debug"
+version = "0.1.0"
+schema_version = 1
+authors = ["zed-bun-debug contributors"]
+description = "Debug Bun programs from Zed via the WebKit Inspector protocol."
+repository = "https://example.invalid/zed-bun-debug"
+
+[debug_adapters.Bun]
+schema_path = "debug_adapter_schemas/bun.json"
+
+[[capabilities]]
+kind = "process:exec"
+command = "bun"
+args = ["*"]

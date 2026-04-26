@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bun debug adapter configuration",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["request", "program"],
+      "properties": {
+        "request": { "const": "launch", "description": "Launch a new Bun process under the debugger." },
+        "program": {
+          "type": "string",
+          "description": "Path to the JavaScript or TypeScript entry file. Use ${file} for the active editor file.",
+          "default": "${ZED_FILE}"
+        },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Arguments passed to the program (after the script).",
+          "default": []
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Working directory for the spawned Bun process.",
+          "default": "${ZED_WORKTREE_ROOT}"
+        },
+        "runtime": {
+          "type": "string",
+          "description": "Path to the bun executable.",
+          "default": "bun"
+        },
+        "runtimeArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Arguments passed to bun itself (before the script).",
+          "default": []
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Environment variables, merged with the parent process unless strictEnv is true.",
+          "default": {}
+        },
+        "strictEnv": {
+          "type": "boolean",
+          "description": "If true, do not inherit environment from Zed. Only `env` is used.",
+          "default": false
+        },
+        "stopOnEntry": {
+          "type": "boolean",
+          "description": "Pause execution at the first line of the program.",
+          "default": false
+        },
+        "noDebug": {
+          "type": "boolean",
+          "description": "Run the program without enabling breakpoints.",
+          "default": false
+        },
+        "watchMode": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "string", "enum": ["hot"] }
+          ],
+          "description": "Run with --watch (true) or --hot (\"hot\"); restarts on file change.",
+          "default": false
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["request", "url"],
+      "properties": {
+        "request": { "const": "attach", "description": "Attach to a running Bun process via its inspector URL." },
+        "url": {
+          "type": "string",
+          "description": "Inspector WebSocket URL — e.g. ws://127.0.0.1:6499/<id> as printed by `bun --inspect`."
+        },
+        "stopOnEntry": {
+          "type": "boolean",
+          "description": "Pause at the first reachable statement after attach.",
+          "default": false
+        },
+        "localRoot": {
+          "type": "string",
+          "description": "Local source root, when sources on the debuggee live elsewhere on disk."
+        },
+        "remoteRoot": {
+          "type": "string",
+          "description": "Remote source root, mapped onto localRoot."
+        }
+      }
+    }
+  ]
+}

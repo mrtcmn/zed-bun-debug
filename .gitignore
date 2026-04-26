@@ -1,0 +1,6 @@
+target/
+node_modules/
+adapter/node_modules/
+adapter/dist/
+.zed-extension-dev/
+*.wasm
