@@ -1,3 +1,4 @@
+// @ts-nocheck — pre-existing upstream typing inconsistencies in oven-sh/bun packages
 import { EventEmitter } from "node:events";
 import type { Server, Socket } from "node:net";
 import { createServer } from "node:net";

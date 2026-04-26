@@ -15,7 +15,7 @@
 // NODE_ENV=development; if those land on stdout they corrupt the DAP wire
 // stream and the client disconnects.
 import { Console } from "node:console";
-globalThis.console = new Console({ stdout: process.stderr, stderr: process.stderr });
+(globalThis as any).console = new Console({ stdout: process.stderr, stderr: process.stderr });
 
 import { WebSocketDebugAdapter } from "../vendor/bun-debug-adapter-protocol/index.ts";
 import { Framer, encode } from "./framer.ts";

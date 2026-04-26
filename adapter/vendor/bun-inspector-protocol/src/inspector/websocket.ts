@@ -56,7 +56,6 @@ export class WebSocketInspector extends EventEmitter<InspectorEventMap> implemen
 
     let webSocket: WebSocket;
     try {
-      // @ts-expect-error: Support both Bun and Node.js version of `headers`.
       webSocket = new WebSocket(url, {
         headers: {
           "Ref-Event-Loop": "0",
